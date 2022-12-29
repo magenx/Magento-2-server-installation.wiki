@@ -273,23 +273,6 @@ jobs:
           ssh ${{github.event.release.target_commitish}} "${{github.event.release.target_commitish}}"
 ```
   
-Create labeler configuration to create PR labels
-```yml
-name: "Magenx CI/CD - pull request labeler"
-on:
-- pull_request_target
-
-jobs:
-  triage:
-    permissions:
-      contents: read
-      pull-requests: write
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/labeler@v4
-      with:
-        repo-token: "${{secrets.token}}"
-```
 Navigate to repository settings, and add your **Secrets** variables, `ssh username`, `port`, `ip address` and `github_actions key` related to your environment:  
 
 ```bash
